@@ -16,6 +16,12 @@ It listens on localhost, handles connections on 4 worker threads, serves static 
 
 # How to Run/Test
 
+## Download
+
+* download the macOS zip from the [latest release](https://github.com/anushkasinggh11-blip/C-HTTP-Web-Server/releases/latest)
+* unzip it, open terminal in that folder and run `./server`
+* if macOS blocks it the first time, check [Apple's steps for opening it](https://support.apple.com/en-us/102445)
+
 ## Run & Build locally
 
 * clone the repo
@@ -31,14 +37,6 @@ It listens on localhost, handles connections on 4 worker threads, serves static 
 * Built for POSIX systems (Linux and macOS) using arpa/inet.h, poll.h and sys/socket.h, so it wont compile directly on Windows without WSL
 
 > Use `make clean` whenever you want to remove the compiled server binary
-
-### Note for macOS
-
-* if you downloaded an unsigned copy of `server`, your macbook might block it the first time you try to run it
-* Apple uses Developer ID to verify who signed it, and thats part of the Apple Developer Program ($99 a year) [Apple Developer Program](https://developer.apple.com/programs/)
-* try running `./server` once first, macOS might block it but you still gotta do this step
-* then go to **System Settings > Privacy & Security** and scroll down to **Security**, you should see the message saying `server` was blocked
-* if you trust the copy you downloaded, click **Open Anyway** and then **Open** when it asks you again [Apple's steps](https://support.apple.com/en-us/102445)
 
 ## Flow
 
@@ -107,12 +105,6 @@ TASKS-1 3 2
 * `public/` -> HTML, CSS and JS for the home page and task board
 * `Makefile` -> `all` and `clean` targets
 
-# The Challenges I Faced
-
-* parsing HTTP from raw TCP bytes took a bit to get right, sometimes one `recv()` only gives you half a header so i had to keep those bytes and read agian. sometimes the same read already has part of the body too
-* figuring out what to do with slow clients took a while, i used `poll()` with timeouts so one client doesnt hold a worker forever. once the 16 spots in the queue fill up the next connection gets a `503`
-* saving the tasks sounded easy until 4 workers could be writing them, so i used a mutex and wrote to `tasks.db.tmp` first before renaming it. that way a failed write doesnt leave half a `tasks.db` behind
-
 # Future Versions
 
 * HTTP/1.1 keep-alive so browsers can reuse one TCP socket across requests
@@ -175,3 +167,7 @@ curl -i -X PUT http://127.0.0.1:8080/api/tasks/1 \
 
 curl -i -X DELETE http://127.0.0.1:8080/api/tasks/1
 ```
+
+# License
+
+* this project uses the [MIT license](LICENSE)
